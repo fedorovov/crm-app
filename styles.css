@@ -1,0 +1,740 @@
+/* ===== Сброс и базовые стили ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-yellow: #FFD300;
+  --primary-orange: #FA9D10;
+  --dark-gray: #595959;
+  --light-gray: #f0f0f0;
+  --white: #ffffff;
+  --error-red: #e74c3c;
+  --success-green: #27ae60;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: var(--dark-gray);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== Авторизация ===== */
+.auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.auth-container {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-logo {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--dark-gray);
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  font-size: 0.85rem;
+  color: var(--primary-orange);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  background: transparent;
+  color: var(--dark-gray);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-tab.active {
+  background: var(--primary-yellow);
+  border-color: var(--primary-yellow);
+  font-weight: 600;
+}
+
+.auth-tab:hover {
+  border-color: var(--primary-orange);
+}
+
+/* ===== Формы ===== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dark-gray);
+  margin-bottom: 6px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #d9d9d9;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--dark-gray);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  max-height: 500px;
+  line-height: 1.5;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 3px rgba(250, 157, 16, 0.1);
+}
+
+.form-input.error,
+.form-textarea.error {
+  border-color: var(--error-red);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.form-input[type="date"] {
+  cursor: pointer;
+}
+
+.error-message {
+  color: var(--error-red);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: none;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 16px;
+}
+
+.btn-primary:hover {
+  background: #e08d0a;
+  transform: translateY(-2px);
+}
+
+.connection-status {
+  margin-top: 20px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-gray);
+  flex-shrink: 0;
+}
+
+.status-indicator.checking {
+  background: var(--primary-orange);
+  animation: pulse 1s infinite;
+}
+
+.status-indicator.success {
+  background: var(--success-green);
+}
+
+.status-indicator.error {
+  background: var(--error-red);
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* ===== Главный экран ===== */
+.app-screen {
+  min-height: 100vh;
+}
+
+.crm-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.crm-header {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e8e8e8;
+  border-bottom: 4px solid var(--primary-yellow);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.crm-logo {
+  font-size: 2.5rem;
+}
+
+.crm-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark-gray);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--primary-orange);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-email {
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
+
+.btn-logout {
+  background: #fff5f5;
+  color: var(--error-red);
+  border: 1px solid #ffd0d0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-logout:hover {
+  background: #ffecec;
+  border-color: #ffa8a8;
+}
+
+/* ===== Форма добавления/редактирования контакта ===== */
+.form-section {
+  background: var(--white);
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: border-color 0.3s;
+}
+
+.form-section.editing {
+  border: 2px solid var(--primary-orange);
+  box-shadow: 0 0 0 3px rgba(250, 157, 16, 0.1);
+}
+
+.form-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark-gray);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-title.editing {
+  color: var(--primary-orange);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.required {
+  color: var(--primary-orange);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-submit {
+  background: var(--primary-orange);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-submit:hover {
+  background: #e08d0a;
+  transform: translateY(-2px);
+}
+
+.btn-reset {
+  background: transparent;
+  color: var(--dark-gray);
+  border: 2px solid #d9d9d9;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover {
+  border-color: var(--primary-orange);
+  color: var(--primary-orange);
+}
+
+.btn-cancel-edit {
+  background: #f0f0f0;
+  color: var(--dark-gray);
+  border: 2px solid #d9d9d9;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel-edit:hover {
+  background: #e0e0e0;
+  border-color: var(--error-red);
+  color: var(--error-red);
+}
+
+/* ===== Список контактов ===== */
+.contacts-section {
+  margin-top: 24px;
+}
+
+.contacts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.contacts-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark-gray);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contacts-count {
+  background: var(--primary-yellow);
+  color: var(--dark-gray);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  background: var(--white);
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.contact-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.contact-card.editing {
+  border: 2px solid var(--primary-orange);
+  box-shadow: 0 0 0 3px rgba(250, 157, 16, 0.1);
+}
+
+.contact-card-header {
+  background: linear-gradient(135deg, var(--primary-yellow) 0%, #FFE55C 100%);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--primary-orange);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.contact-name {
+  color: var(--dark-gray);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.contact-position {
+  color: #666666;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.contact-card-body {
+  padding: 16px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.contact-info-icon {
+  width: 20px;
+  text-align: center;
+  color: var(--primary-orange);
+}
+
+.contact-info-label {
+  color: #999999;
+  font-size: 0.8rem;
+  margin-right: 8px;
+  min-width: 55px;
+}
+
+.contact-info-value {
+  color: var(--dark-gray);
+  word-break: break-word;
+}
+
+/* Стиль для даты рождения */
+.contact-birthday {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
+
+.birthday-icon {
+  color: var(--primary-orange);
+}
+
+.birthday-text {
+  font-weight: 500;
+}
+
+/* Стиль для заметок в карточке */
+.contact-notes {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.contact-notes-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dark-gray);
+  margin-bottom: 6px;
+}
+
+.contact-notes-header .notes-icon {
+  color: var(--primary-orange);
+}
+
+.notes-preview {
+  font-size: 0.85rem;
+  color: var(--dark-gray);
+  line-height: 1.4;
+  max-height: 80px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.notes-full {
+  font-size: 0.85rem;
+  color: var(--dark-gray);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.btn-toggle-notes {
+  background: none;
+  border: none;
+  color: var(--primary-orange);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 0;
+  font-weight: 500;
+}
+
+.btn-toggle-notes:hover {
+  text-decoration: underline;
+}
+
+.contact-card-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-edit {
+  background: #f0f0f0;
+  color: var(--dark-gray);
+  border: 1px solid #d9d9d9;
+}
+
+.btn-edit:hover {
+  background: #e0e0e0;
+  border-color: var(--primary-orange);
+  color: var(--primary-orange);
+}
+
+.btn-delete {
+  background: #fff5f5;
+  color: var(--error-red);
+  border: 1px solid #ffd0d0;
+}
+
+.btn-delete:hover {
+  background: #ffecec;
+  border-color: #ffa8a8;
+}
+
+/* Пустое состояние */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999999;
+  background: #fafafa;
+  border: 2px dashed #d9d9d9;
+  border-radius: 12px;
+  display: none;
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .crm-container {
+    padding: 16px;
+  }
+
+  .crm-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: 1;
+  }
+
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card-footer {
+    flex-wrap: wrap;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+  }
+
+  .crm-container {
+    padding: 12px;
+  }
+
+  .crm-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .user-email {
+    display: none;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-reset,
+  .btn-submit,
+  .btn-cancel-edit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .auth-container {
+    padding: 24px 20px;
+  }
+
+  .auth-title {
+    font-size: 1.5rem;
+  }
+}

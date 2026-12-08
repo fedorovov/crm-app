@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM — Адресная книга отдела</title>
+  
+  <!-- Подключение Supabase.js v2 через CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Подключение стилей -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Экран авторизации ===== -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="auth-logo">⛽</div>
+        <h1 class="auth-title">CRM Система</h1>
+        <p class="auth-subtitle">РОСНЕФТЬ</p>
+      </div>
+
+      <!-- Форма входа/регистрации -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="loginTab">Вход</button>
+          <button type="button" class="auth-tab" id="registerTab">Регистрация</button>
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail" class="form-label">Email</label>
+          <input type="email" id="authEmail" class="form-input" placeholder="user@example.com" required>
+          <div class="error-message" id="authEmailError">⚠️ Введите корректный Email</div>
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword" class="form-label">Пароль</label>
+          <input type="password" id="authPassword" class="form-input" placeholder="Минимум 6 символов" required minlength="6">
+          <div class="error-message" id="authPasswordError">⚠️ Пароль должен содержать минимум 6 символов</div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="authSubmitBtn">
+          <span id="authBtnText">Войти</span>
+        </button>
+
+        <div class="connection-status" id="connectionStatus">
+          <div class="status-indicator" id="statusIndicator"></div>
+          <span id="statusText">Проверка подключения...</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Главная страница (после авторизации) ===== -->
+  <div id="appScreen" class="app-screen" style="display: none;">
+    <div class="crm-container">
+      <!-- Шапка -->
+      <div class="crm-header">
+        <div class="header-left">
+          <div class="crm-logo">⛽</div>
+          <h1>Адресная книга отдела</h1>
+        </div>
+        <div class="header-right">
+          <div class="user-info">
+            <span class="user-avatar" id="userAvatar">U</span>
+            <span class="user-email" id="userEmail">user@example.com</span>
+          </div>
+          <button class="btn-logout" id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+
+      <!-- Форма добавления/редактирования контакта -->
+      <div class="form-section">
+        <div class="form-title" id="formTitle">
+          📋 Добавить контакт
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group" id="nameGroup">
+              <label for="fullName" class="form-label">ФИО <span class="required">*</span></label>
+              <input type="text" id="fullName" class="form-input" placeholder="Иванов Иван Иванович" maxlength="200">
+              <div class="error-message" id="nameError">⚠️ Пожалуйста, укажите ФИО</div>
+            </div>
+
+            <div class="form-group">
+              <label for="position" class="form-label">Должность</label>
+              <input type="text" id="position" class="form-input" placeholder="Менеджер проектов" maxlength="150">
+            </div>
+
+            <div class="form-group" id="emailGroup">
+              <label for="contactEmail" class="form-label">Email <span class="required">*</span></label>
+              <input type="email" id="contactEmail" class="form-input" placeholder="user@example.com" maxlength="100">
+              <div class="error-message" id="contactEmailError">⚠️ Введите корректный Email</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">Телефон</label>
+              <input type="tel" id="phone" class="form-input" placeholder="+7 (999) 123-45-67" maxlength="30">
+            </div>
+
+            <!-- День рождения -->
+            <div class="form-group">
+              <label for="birthday" class="form-label">День рождения</label>
+              <input type="date" id="birthday" class="form-input" placeholder="Дата рождения">
+            </div>
+          </div>
+
+          <!-- Поле для заметок (занимает всю ширину) -->
+          <div class="form-group full-width" id="notesGroup">
+            <label for="notes" class="form-label">Заметки</label>
+            <textarea 
+              id="notes" 
+              class="form-textarea" 
+              placeholder="Введите заметки о контакте (максимум 20000 символов)..."
+              maxlength="20000"
+              rows="5"
+            ></textarea>
+            <div class="char-counter">
+              <span id="charCount">0</span> / 20000 символов
+            </div>
+            <div class="error-message" id="notesError">⚠️ Заметки не могут содержать более 20000 символов</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel-edit" id="cancelEditBtn" style="display: none;">Отмена</button>
+            <button type="reset" class="btn-reset">Очистить</button>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span id="submitBtnText">+</span> <span id="submitBtnLabel">Добавить контакт</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Список контактов -->
+      <div class="contacts-section">
+        <div class="contacts-header">
+          <div class="contacts-title">
+            📒 Список контактов
+            <span class="contacts-count" id="contactCount">0</span>
+          </div>
+        </div>
+
+        <div class="contacts-grid" id="contactsGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state-icon">📭</div>
+          <div class="empty-state-text">Список контактов пуст.<br>Добавьте первого сотрудника!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подключение логики приложения -->
+  <script src="app.js"></script>
+</body>
+</html>
